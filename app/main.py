@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import os
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Form, Request
@@ -26,9 +27,11 @@ except Exception:  # pragma: no cover
     create_client = None  # type: ignore[assignment]
 
 app = FastAPI(title="MeetUp Network")
-app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
-templates = Jinja2Templates(directory="app/templates")
+APP_DIR = Path(__file__).resolve().parent
+app.mount("/static", StaticFiles(directory=str(APP_DIR / "static")), name="static")
+
+templates = Jinja2Templates(directory=str(APP_DIR / "templates"))
 
 SUPPORTED_LANGS = ("en", "az", "ru")
 
