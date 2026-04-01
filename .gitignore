@@ -21,7 +21,9 @@ coverage.xml
 .vscode/
 .DS_Store
 
+# Vercel
+.vercel/
+
 # Logs
 *.log
 error.txt
-
