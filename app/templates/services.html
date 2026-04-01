@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %} — {{ t.nav.services }}{% endblock %}
+
+{% block content %}
+  <section class="section">
+    <div class="container py-5">
+      <div class="row justify-content-center mb-4">
+        <div class="col-lg-9">
+          <div class="accent-pill mb-3"></div>
+          <h1 class="display-6 fw-semibold mb-3">{{ t.services.title }}</h1>
+          <p class="lead text-secondary mb-0">{{ t.services.intro }}</p>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="row g-3">
+            {% for s in t.services["items"] %}
+              <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                  <div class="card-body p-4">
+                    <div class="service-dot mb-3"></div>
+                    <h2 class="h5 fw-semibold mb-2">{{ s.title }}</h2>
+                    <p class="text-secondary mb-0">{{ s.text }}</p>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="mt-5 d-flex flex-wrap gap-2">
+            <a class="btn btn-brand btn-lg" href="{{ request.url_for('contact') }}?lang={{ lang }}">{{ t.services.cta }}</a>
+            <a class="btn btn-outline-secondary btn-lg" href="{{ request.url_for('about') }}?lang={{ lang }}">{{ t.nav.about }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

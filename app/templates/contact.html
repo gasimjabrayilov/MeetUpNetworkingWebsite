@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %} — {{ t.nav.contact }}{% endblock %}
+
+{% block content %}
+  <section class="section">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="accent-pill mb-3"></div>
+          <h1 class="display-6 fw-semibold mb-2">{{ t.contact.title }}</h1>
+          <p class="text-secondary mb-4">{{ t.contact.subtitle }}</p>
+
+          {% if sent %}
+            <div class="alert alert-success" role="alert">
+              {{ t.contact.sent }}
+            </div>
+          {% endif %}
+
+          <form class="card border-0 shadow-sm" method="post" action="{{ request.url_for('contact_submit') }}?lang={{ lang }}">
+            <div class="card-body p-4">
+              <div class="mb-3">
+                <label class="form-label" for="name">{{ t.contact.name }}</label>
+                <input class="form-control" id="name" name="name" autocomplete="name" required />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="contact">{{ t.contact.contact }}</label>
+                <input class="form-control" id="contact" name="contact" type="tel" autocomplete="tel" required />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="message">{{ t.contact.message }}</label>
+                <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+              </div>
+
+              <button class="btn btn-brand btn-lg w-100" type="submit">{{ t.contact.send }}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

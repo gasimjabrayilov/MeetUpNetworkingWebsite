@@ -1,0 +1,59 @@
+:root {
+  --bn-yellow: #f5c542;
+  --bn-gray: #f6f7f9;
+  --bn-text: #1f2937;
+}
+
+body {
+  color: var(--bn-text);
+}
+
+.hero {
+  background: linear-gradient(180deg, var(--bn-gray), #fff);
+}
+
+.section {
+  background: #fff;
+}
+
+.cta {
+  background: #fff;
+}
+
+.cta-inner {
+  background: linear-gradient(180deg, #ffffff, var(--bn-gray));
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.btn-brand {
+  --bs-btn-color: #111827;
+  --bs-btn-bg: var(--bn-yellow);
+  --bs-btn-border-color: var(--bn-yellow);
+  --bs-btn-hover-color: #111827;
+  --bs-btn-hover-bg: #f3bf2e;
+  --bs-btn-hover-border-color: #f3bf2e;
+  --bs-btn-active-color: #111827;
+  --bs-btn-active-bg: #efb61a;
+  --bs-btn-active-border-color: #efb61a;
+}
+
+.accent-pill {
+  width: 56px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bn-yellow);
+}
+
+.service-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bn-yellow);
+  box-shadow: 0 0 0 6px rgba(245, 197, 66, 0.22);
+}
+
+.py-lg-6 {
+  padding-top: 4.5rem !important;
+  padding-bottom: 4.5rem !important;
+}
+

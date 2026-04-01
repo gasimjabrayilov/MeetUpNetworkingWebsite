@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %} — {{ t.nav.home }}{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="container py-5 py-lg-6">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h1 class="display-5 fw-semibold mb-3">{{ t.hero.title }}</h1>
+          <p class="lead text-secondary mb-4">{{ t.hero.subtitle }}</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-brand btn-lg" href="{{ request.url_for('join') }}?lang={{ lang }}">{{ t.hero.primary }}</a>
+            <a class="btn btn-outline-secondary btn-lg" href="{{ request.url_for('contact') }}?lang={{ lang }}">{{ t.hero.secondary }}</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+              <div class="accent-pill mb-3"></div>
+              <h2 class="h5 fw-semibold mb-2">{{ t.benefits.title }}</h2>
+              <ul class="mb-0 text-secondary">
+                {% for item in t.benefits["items"] %}
+                  <li class="mb-2">{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <h2 class="h3 fw-semibold mb-3">{{ t.services_preview.title }}</h2>
+          <p class="text-secondary mb-4">{{ t.services_preview.text }}</p>
+          <a class="btn btn-outline-secondary" href="{{ request.url_for('services') }}?lang={{ lang }}">{{ t.services_preview.button }}</a>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-3">
+            {% for s in t.services["items"][:3] %}
+              <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="service-dot mb-3"></div>
+                    <div class="fw-semibold mb-1">{{ s.title }}</div>
+                    <div class="text-secondary small">{{ s.text }}</div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container py-5">
+      <div class="cta-inner p-4 p-lg-5 rounded-4 d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-3">
+        <h2 class="h3 fw-semibold m-0">{{ t.cta.title }}</h2>
+        <a class="btn btn-brand btn-lg" href="{{ request.url_for('contact') }}?lang={{ lang }}">{{ t.cta.button }}</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

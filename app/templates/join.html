@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %} — {{ t.join.title }}{% endblock %}
+
+{% block content %}
+  <section class="section">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-lg-5 text-center">
+              <div class="accent-pill mx-auto mb-3"></div>
+              <h1 class="display-6 fw-semibold mb-2">{{ t.join.title }}</h1>
+              <p class="text-secondary mb-4">{{ t.join.subtitle }}</p>
+              <a class="btn btn-brand btn-lg" href="{{ whatsapp_join_url }}" target="_blank" rel="noopener noreferrer">
+                {{ t.join.button }}
+              </a>
+              <div class="mt-3 small text-secondary">
+                <span class="me-1">Link:</span>
+                <a href="{{ whatsapp_join_url }}" target="_blank" rel="noopener noreferrer">{{ whatsapp_join_url }}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
